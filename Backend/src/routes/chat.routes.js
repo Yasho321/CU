@@ -1,6 +1,6 @@
 import {Router } from 'express';
 import { isLoggedIn } from '../middlewares/auth.middlewares.js';
-import { createMessage, getChats } from '../controllers/chat.controllers.js';
+import { createMessage, getChats } from '../controllers/chat.controller.js';
 
 
 

@@ -871,7 +871,7 @@ const worker = new Worker(
       url: `redis://${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`,
     },
     limiter: {
-      max: 5,
+      max: 3,
       duration: 60000,
     },
   }
