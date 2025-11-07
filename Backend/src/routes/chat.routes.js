@@ -6,9 +6,9 @@ import { createMessage, getChats } from '../controllers/chat.controllers.js';
 
 const router = Router();
 
-router.post("/:sourceId", isLoggedIn , createMessage);
+router.post("/:uploadId", isLoggedIn , createMessage);
 
-router.get("/:sourceId", isLoggedIn , getChats)
+router.get("/:uploadId", isLoggedIn , getChats)
 
 
 

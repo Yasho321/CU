@@ -39,7 +39,7 @@ export const createMessage = async (req,res)=>{
         if(!uploadId || !message){
             return res.status(400).json({
                 success : false ,
-                message : 'No sourceId or message'
+                message : 'No uploadId or message'
             })
         }
 
@@ -67,7 +67,7 @@ export const createMessage = async (req,res)=>{
         if(!chat){
             chat= await Chat.create({
                 userId,
-                sourceId
+                uploadId
             })
         }
 
@@ -134,7 +134,7 @@ export const createMessage = async (req,res)=>{
 export const getChats = async (req,res)=>{
     try {
          const userId = req.user._id;
-        const {sourceId} = req.params;
+        const {uploadId} = req.params;
          if(!userId){
             return res.status(400).json({
                 success : false ,
@@ -142,16 +142,16 @@ export const getChats = async (req,res)=>{
             })
         }
 
-        if(!sourceId ){
+        if(!uploadId ){
             return res.status(400).json({
                 success : false ,
-                message : 'No sourceId '
+                message : 'No uploadId '
             })
         }
 
         const chats = await Chat.find({
             userId,
-            sourceId
+            uploadId
         });
         if(!chats){
             return res.status(200).json({
