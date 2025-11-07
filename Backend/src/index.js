@@ -1,0 +1,46 @@
+import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import mongoose from "mongoose";
+import invoiceRoutes from "./routes/invoice.route.js";
+import uploadRoutes from './routes/upload.routes.js'
+import userRoutes from './routes/user.routes.js'
+import chatRoutes from "./routes/chat.routes.js";
+
+dotenv.config();
+
+const app = express();
+
+const port = 8000;
+
+app.use(
+  cors({
+    origin: ["*","http://localhost:5173"],
+    credentials: true,
+  })
+);
+
+app.use(cookieParser());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log("Connected to MongoDB");
+    app.listen(port, () => {
+      console.log(`Server is running on port ${port}`);
+    });
+  })
+  .catch((error) => {
+    console.log("Error connecting to MongoDB", error);
+  });
+app.use("/api/v1/invoices", invoiceRoutes);
+app.use("/api/v1/upload" , uploadRoutes);
+app.use("/api/v1/user" , userRoutes);
+app.use("/api/v1/chat",chatRoutes)
+app.get("/api/v1/healthcheck", (req, res) => {
+  res.send("Server is running");
+});
